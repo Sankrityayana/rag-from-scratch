@@ -1,2 +1,2 @@
-numpy==2.5.5
-pypdf==7.2.0
+# Nothing to install yet: the loader is standard library only.
+# numpy arrives with the TF-IDF index, pypdf only if PDF support is added.
