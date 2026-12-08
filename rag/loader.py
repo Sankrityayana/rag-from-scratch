@@ -8,8 +8,23 @@ MAX_SNIFF_BYTES = 8192
 # Allowlist: anything unlisted, including extensionless files like .env, is rejected.
 TEXT_SUFFIXES = {".md", ".markdown", ".txt", ".rst"}
 
-# C0/C1 controls and BOM: invisible to a reader, meaningful to a tokenizer.
-STRIP = {cp: None for cp in (*range(0x00, 0x09), *range(0x0B, 0x20), *range(0x7F, 0xA0), 0xFEFF)}
+# Invisible to a reader, meaningful to a tokenizer: controls, BOM, zero-width, bidi.
+STRIP = {
+    cp: None
+    for cp in (
+        *range(0x00, 0x09),
+        *range(0x0B, 0x20),
+        *range(0x7F, 0xA0),
+        0x00AD,
+        0x061C,
+        0x180E,
+        *range(0x200B, 0x2010),
+        *range(0x202A, 0x202F),
+        *range(0x2060, 0x2065),
+        *range(0x2066, 0x206A),
+        0xFEFF,
+    )
+}
 
 
 def _clean(text):
