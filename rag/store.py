@@ -30,6 +30,9 @@ class Index:
         ]
 
     def save(self, path):
+        # An empty index loads fine and answers nothing, so it must not reach disk.
+        if not self.chunks:
+            raise ValueError("refusing to write an index with zero chunks")
         target = Path(path)
         target.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(target / "vectors.npz", matrix=self.matrix)
