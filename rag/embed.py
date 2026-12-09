@@ -5,13 +5,14 @@ from collections import Counter
 import numpy as np
 
 # Function words carry no signal and dominate short chunks.
-STOPWORDS = frozenset(
-    """a an the and or but if then than that this these those of in on at to for from by
-    with as is are was were be been being it its i you he she they we not no do does did
-    have has had can could should would will may might must about into over under again
-    more most some such only own same so too very just there here what which who whom
-    how why when where all any both each few other""".split()
+_WORDS = (
+    "a an the and or but if then than that this these those of in on at to for from by "
+    "with as is are was were be been being it its i you he she they we not no do does did "
+    "have has had can could should would will may might must about into over under again "
+    "more most some such only own same so too very just there here what which who whom "
+    "how why when where all any both each few other"
 )
+STOPWORDS = frozenset(_WORDS.split())
 
 # KQL operators that read as English function words; dropping them loses operator questions.
 KQL_OPERATORS = {"where", "by", "on", "in", "has", "not"}

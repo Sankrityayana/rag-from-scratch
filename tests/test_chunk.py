@@ -96,6 +96,30 @@ def test_max_chunks_caps_a_huge_document():
     assert len(chunks) == 10
 
 
+def test_a_heading_is_never_carried_into_the_next_chunk():
+    # Without the guard the overlap glues "## Tuning" onto the previous sentence.
+    text = "\n\n".join(["A" * 600 + ".", "## Tuning", "B" * 600 + "."])
+    chunks = chunk_text(text, max_chars=700, overlap_chars=150)
+
+    assert sum(chunk.count("## Tuning") for chunk in chunks) == 1
+
+
+def test_large_document_does_not_build_every_paragraph():
+    # Building the paragraph and unit lists first peaked at 5.5 MB on this input.
+    import tracemalloc
+
+    text = "\n\n".join(
+        f"Paragraph {i} covers detection tuning in some depth and detail. " * 20 for i in range(2000)
+    )
+    tracemalloc.start()
+    chunks = chunk_text(text, max_chars=700, max_chunks=500)
+    _, peak = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+
+    assert len(chunks) == 500
+    assert peak < 2_000_000
+
+
 def test_output_is_deterministic():
     text = "\n\n".join(f"Paragraph {i} about tuning. " * 5 for i in range(20))
     assert chunk_text(text, max_chars=250) == chunk_text(text, max_chars=250)

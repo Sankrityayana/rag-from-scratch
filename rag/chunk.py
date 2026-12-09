@@ -39,18 +39,36 @@ def _tail(text, overlap_chars):
     # Whole sentences only: a chunk starting mid-sentence reads and embeds worse.
     out = ""
     for sentence in reversed(split_sentences(text)):
+        # A heading carried into the next chunk arrives glued to a sentence.
+        if sentence.lstrip().startswith("#"):
+            continue
         if len(out) + len(sentence) + 1 > overlap_chars:
             break
         out = f"{sentence} {out}".strip()
     return out
 
 
-def chunk_text(text, max_chars=700, overlap_chars=150, max_chunks=500):
-    paragraphs = [p.strip() for p in _PARAGRAPH.split(text) if p.strip()]
-    units = [unit for paragraph in paragraphs for unit in _units(paragraph, max_chars)]
+def _iter_paragraphs(text):
+    # finditer instead of split: a 20 MB document never holds every paragraph at once.
+    start = 0
+    for match in _PARAGRAPH.finditer(text):
+        paragraph = text[start : match.start()].strip()
+        if paragraph:
+            yield paragraph
+        start = match.end()
+    tail = text[start:].strip()
+    if tail:
+        yield tail
 
+
+def _iter_units(paragraphs, max_chars):
+    for paragraph in paragraphs:
+        yield from _units(paragraph, max_chars)
+
+
+def chunk_text(text, max_chars=700, overlap_chars=150, max_chunks=500):
     chunks, current = [], ""
-    for unit in units:
+    for unit in _iter_units(_iter_paragraphs(text), max_chars):
         if current and len(current) + len(unit) + 2 > max_chars:
             chunks.append(current)
             # The tail must fit beside the unit, or the overlap itself overflows.
