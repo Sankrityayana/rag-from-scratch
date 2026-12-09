@@ -64,3 +64,30 @@ def test_unknown_question_returns_the_no_passage_message(docs, tmp_path):
     result = RAG.ingest(docs, tmp_path / "idx").ask("what is the capital of france")
     assert result["answer"] == "No passage in the corpus covers that question."
     assert result["sources"] == []
+
+
+def test_refuses_a_question_the_corpus_does_not_cover(docs, tmp_path):
+    rag = RAG.ingest(docs, tmp_path / "idx")
+    result = rag.ask("how long does azure retain audit records")
+
+    assert result["answer"] == "No passage in the corpus covers that question."
+    assert result["sources"] == []
+
+
+def test_coverage_is_zero_for_a_question_with_no_known_terms(docs, tmp_path):
+    rag = RAG.ingest(docs, tmp_path / "idx")
+    hits = rag.index.search("detection tuning noise", 4)
+
+    assert rag.coverage("zzzz qqqq", hits) == 0.0
+
+
+def test_coverage_is_zero_when_nothing_was_retrieved(docs, tmp_path):
+    rag = RAG.ingest(docs, tmp_path / "idx")
+    assert rag.coverage("detection tuning", []) == 0.0
+
+
+def test_coverage_is_high_for_a_question_the_corpus_covers(docs, tmp_path):
+    rag = RAG.ingest(docs, tmp_path / "idx")
+    hits = rag.index.search("what stops the spread of an intrusion", 4)
+
+    assert rag.coverage("what stops the spread of an intrusion", hits) > 0.45
