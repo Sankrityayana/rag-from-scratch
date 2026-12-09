@@ -1,2 +1,2 @@
-# Nothing to install yet: the loader is standard library only.
-# numpy arrives with the TF-IDF index, pypdf only if PDF support is added.
+# The vectorizer needs numpy; everything else is standard library.
+numpy==2.5.5
