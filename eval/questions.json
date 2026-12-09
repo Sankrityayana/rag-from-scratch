@@ -1,0 +1,104 @@
+[
+  {
+    "question": "Which table holds Entra ID sign-in events?",
+    "source": "02-sentinel-kql.md",
+    "terms": [
+      "SigninLogs"
+    ],
+    "expect": "hit"
+  },
+  {
+    "question": "Which KQL operator aggregates rows into groups by a column?",
+    "source": "02-sentinel-kql.md",
+    "terms": [
+      "summarize"
+    ],
+    "expect": "hit"
+  },
+  {
+    "question": "What does mv-expand do to an array column?",
+    "source": "02-sentinel-kql.md",
+    "terms": [
+      "dynamic array"
+    ],
+    "expect": "hit"
+  },
+  {
+    "question": "What is the first phase of the NIST incident response lifecycle?",
+    "source": "03-incident-response.md",
+    "terms": [
+      "preparation"
+    ],
+    "expect": "hit"
+  },
+  {
+    "question": "What is the difference between containment and eradication?",
+    "source": "03-incident-response.md",
+    "terms": [
+      "spread",
+      "foothold"
+    ],
+    "expect": "hit"
+  },
+  {
+    "question": "How large should a chunk be for retrieval?",
+    "source": "01-rag-basics.md",
+    "terms": [
+      "500 and 1000"
+    ],
+    "expect": "hit"
+  },
+  {
+    "question": "How do you measure whether retrieval found the right document?",
+    "source": "01-rag-basics.md",
+    "terms": [
+      "Hit rate at k"
+    ],
+    "expect": "hit"
+  },
+  {
+    "question": "Why are vectors normalised to unit length before indexing?",
+    "source": "01-rag-basics.md",
+    "terms": [
+      "unit length"
+    ],
+    "expect": "hit"
+  },
+  {
+    "question": "What does entity mapping tell Sentinel about a column?",
+    "source": "02-sentinel-kql.md",
+    "terms": [
+      "accounts",
+      "hosts"
+    ],
+    "expect": "hit"
+  },
+  {
+    "question": "What does the lessons learned phase produce?",
+    "source": "03-incident-response.md",
+    "terms": [
+      "lessons learned"
+    ],
+    "expect": "hit"
+  },
+  {
+    "question": "How do I stop an intrusion from spreading to other machines?",
+    "source": "03-incident-response.md",
+    "terms": [
+      "spread"
+    ],
+    "expect": "miss"
+  },
+  {
+    "question": "How long does Log Analytics retain data by default?",
+    "source": null,
+    "terms": [],
+    "expect": "refuse"
+  },
+  {
+    "question": "What does a Sentinel ingestion licence cost per gigabyte?",
+    "source": null,
+    "terms": [],
+    "expect": "refuse"
+  }
+]
